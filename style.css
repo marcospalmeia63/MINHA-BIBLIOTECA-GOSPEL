@@ -1,0 +1,154 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    padding-bottom: 130px;
+}
+
+header {
+    background-color: #1e1e1e;
+    padding: 20px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+header h1 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: #1db954;
+}
+
+#busca {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: #2a2a2a;
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.filtros {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+}
+
+.filtro-btn {
+    background-color: #2a2a2a;
+    color: #ccc;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+.filtro-btn.ativo {
+    background-color: #1db954;
+    color: #000;
+    font-weight: bold;
+}
+
+#lista-musicas {
+    list-style: none;
+    padding: 10px 15px;
+}
+
+.musica-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    border-bottom: 1px solid #282828;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+.musica-item:hover {
+    background-color: #1e1e1e;
+}
+
+.musica-item.tocando {
+    background-color: #1e2e24;
+    border-left: 4px solid #1db954;
+}
+
+.musica-info strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.musica-info span {
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+.player-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #181818;
+    border-top: 1px solid #282828;
+    padding: 12px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-atual {
+    text-align: center;
+}
+
+.info-atual strong {
+    display: block;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info-atual span {
+    font-size: 0.8rem;
+    color: #1db954;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.controles button {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.progresso-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    color: #aaa;
+}
+
+#barra-progresso {
+    flex: 1;
+    accent-color: #1db954;
+    cursor: pointer;
+}
