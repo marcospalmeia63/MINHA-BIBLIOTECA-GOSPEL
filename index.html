@@ -10,10 +10,17 @@
 </head>
 <body>
     <header>
-        <h1>🎵 Minha Biblioteca</h1>
+        <div class="topo-titulo">
+            <h1>🎵 Minha Biblioteca</h1>
+            <span id="contador-musicas" class="badge-contador">0 músicas</span>
+        </div>
+        
         <input type="text" id="busca" placeholder="Buscar louvor ou cantor...">
-        <div class="filtros" id="filtros-categorias">
-            <button class="filtro-btn ativo" data-cat="Todas">Todas</button>
+        
+        <div class="coletanea-box">
+            <select id="seletor-coletaneas" aria-label="Selecionar Coletânea">
+                <option value="Todas">📁 Todas as Coletâneas (0)</option>
+            </select>
         </div>
     </header>
 
@@ -21,24 +28,35 @@
         <ul id="lista-musicas"></ul>
     </main>
 
-    <footer class="player-bar">
-        <div class="info-atual">
-            <strong id="titulo-atual">Selecione uma música</strong>
-            <span id="artista-atual">---</span>
-        </div>
-        
-        <div class="controles">
-            <button id="btn-anterior">⏮️</button>
-            <button id="btn-play">▶️</button>
-            <button id="btn-proximo">⏭️</button>
+    <div class="rodape-fixo">
+        <div class="player-bar">
+            <div class="info-atual">
+                <strong id="titulo-atual">Selecione uma música</strong>
+                <span id="artista-atual">---</span>
+            </div>
+            
+            <div class="controles">
+                <button id="btn-anterior">⏮️</button>
+                <button id="btn-play">▶️</button>
+                <button id="btn-proximo">⏭️</button>
+            </div>
+
+            <div class="progresso-container">
+                <span id="tempo-atual">0:00</span>
+                <input type="range" id="barra-progresso" value="0" min="0" max="100">
+                <span id="tempo-total">0:00</span>
+            </div>
         </div>
 
-        <div class="progresso-container">
-            <span id="tempo-atual">0:00</span>
-            <input type="range" id="barra-progresso" value="0" min="0" max="100">
-            <span id="tempo-total">0:00</span>
-        </div>
-    </footer>
+        <nav class="nav-inferior">
+            <button id="nav-inicio" class="nav-btn ativo">
+                <span>🏠 Início</span>
+            </button>
+            <button id="nav-favoritos" class="nav-btn">
+                <span id="texto-favoritos">❤️ Favoritos (0)</span>
+            </button>
+        </nav>
+    </div>
 
     <audio id="audio-player"></audio>
     <script src="lista-musicas.js"></script>

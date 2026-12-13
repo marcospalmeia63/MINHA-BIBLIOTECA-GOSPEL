@@ -1,6 +1,10 @@
 const listaEl = document.getElementById('lista-musicas');
 const buscaEl = document.getElementById('busca');
-const filtrosEl = document.getElementById('filtros-categorias');
+const seletorColetaneas = document.getElementById('seletor-coletaneas');
+const contadorEl = document.getElementById('contador-musicas');
+const navInicioBtn = document.getElementById('nav-inicio');
+const navFavoritosBtn = document.getElementById('nav-favoritos');
+const textoFavoritosEl = document.getElementById('texto-favoritos');
 const audio = document.getElementById('audio-player');
 const btnPlay = document.getElementById('btn-play');
 const btnAnterior = document.getElementById('btn-anterior');
@@ -14,55 +18,156 @@ const tempoTotalEl = document.getElementById('tempo-total');
 let musicasFiltradas = [...biblioteca];
 let indiceAtual = -1;
 let categoriaSelecionada = "Todas";
+let modoFavoritos = false;
 
-// Gerar botões de categorias automaticamente
-function criarFiltros() {
-    const categorias = ["Todas", ...new Set(biblioteca.map(m => m.categoria))];
-    filtrosEl.innerHTML = "";
-    categorias.forEach(cat => {
-        const btn = document.createElement('button');
-        btn.className = `filtro-btn ${cat === categoriaSelecionada ? 'ativo' : ''}`;
-        btn.textContent = cat;
-        btn.onclick = () => {
-            categoriaSelecionada = cat;
-            criarFiltros();
-            filtrarMusicas();
-        };
-        filtrosEl.appendChild(btn);
+// Carregar favoritos salvos no dispositivo
+let favoritos = JSON.parse(localStorage.getItem('meus_favoritos_gospel')) || [];
+
+function salvarFavoritos() {
+    localStorage.setItem('meus_favoritos_gospel', JSON.stringify(favoritos));
+    atualizarContadorFavoritos();
+}
+
+function atualizarContadorFavoritos() {
+    // Conta apenas favoritos que ainda existem na biblioteca
+    const validos = favoritos.filter(arq => biblioteca.some(m => m.arquivo === arq));
+    textoFavoritosEl.textContent = `❤️ Favoritos (${validos.length})`;
+}
+
+// Alternar favorito sem disparar o play da música
+function alternarFavorito(event, arquivo) {
+    event.stopPropagation();
+    if (favoritos.includes(arquivo)) {
+        favoritos = favoritos.filter(item => item !== arquivo);
+    } else {
+        favoritos.push(arquivo);
+    }
+    salvarFavoritos();
+    filtrarMusicas();
+}
+
+// Atualizar texto do contador no topo
+function atualizarContador() {
+    const total = biblioteca.length;
+    const exibidas = musicasFiltradas.length;
+    
+    if (exibidas === total && !modoFavoritos) {
+        contadorEl.textContent = `${total} ${total === 1 ? 'música' : 'músicas'}`;
+    } else {
+        contadorEl.textContent = `${exibidas} de ${total} músicas`;
+    }
+}
+
+// Montar menu "Todas as Coletâneas" com a contagem entre parênteses
+function criarMenuColetaneas() {
+    const contagemPorCategoria = {};
+    biblioteca.forEach(m => {
+        contagemPorCategoria[m.categoria] = (contagemPorCategoria[m.categoria] || 0) + 1;
     });
+
+    seletorColetaneas.innerHTML = "";
+
+    const optTodas = document.createElement('option');
+    optTodas.value = "Todas";
+    optTodas.textContent = `📁 Todas as Coletâneas (${biblioteca.length})`;
+    seletorColetaneas.appendChild(optTodas);
+
+    Object.keys(contagemPorCategoria).sort().forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = `🎵 ${cat} (${contagemPorCategoria[cat]})`;
+        seletorColetaneas.appendChild(opt);
+    });
+
+    seletorColetaneas.onchange = (e) => {
+        categoriaSelecionada = e.target.value;
+        modoFavoritos = false;
+        atualizarBotoesNavegacao();
+        filtrarMusicas();
+    };
 }
 
 // Renderizar lista na tela
 function renderizarLista() {
     listaEl.innerHTML = "";
+    
+    if (musicasFiltradas.length === 0) {
+        listaEl.innerHTML = `<li style="text-align:center; color:#888; padding:30px 10px;">Nenhuma música encontrada nesta lista.</li>`;
+        atualizarContador();
+        return;
+    }
+
     musicasFiltradas.forEach((musica) => {
         const li = document.createElement('li');
         li.className = 'musica-item';
         if (indiceAtual !== -1 && biblioteca[indiceAtual] === musica) {
             li.classList.add('tocando');
         }
+        
+        const ehFav = favoritos.includes(musica.arquivo);
+        
         li.innerHTML = `
             <div class="musica-info">
                 <strong>${musica.titulo}</strong>
                 <span>${musica.artista} • ${musica.categoria}</span>
             </div>
-            <span>▶️</span>
+            <div class="acoes-item">
+                <button class="btn-fav" title="Favoritar">${ehFav ? '❤️' : '🤍'}</button>
+                <span>▶️</span>
+            </div>
         `;
+        
+        const btnFav = li.querySelector('.btn-fav');
+        btnFav.onclick = (e) => alternarFavorito(e, musica.arquivo);
+        
         li.onclick = () => tocarMusica(biblioteca.indexOf(musica));
         listaEl.appendChild(li);
     });
+    atualizarContador();
 }
 
-// Filtrar por texto e categoria
+// Filtrar por texto, coletânea e favoritos
 function filtrarMusicas() {
     const termo = buscaEl.value.toLowerCase();
     musicasFiltradas = biblioteca.filter(m => {
-        const bateCategoria = categoriaSelecionada === "Todas" || m.categoria === categoriaSelecionada;
+        const bateFavorito = !modoFavoritos || favoritos.includes(m.arquivo);
+        const bateCategoria = modoFavoritos || categoriaSelecionada === "Todas" || m.categoria === categoriaSelecionada;
         const bateTexto = m.titulo.toLowerCase().includes(termo) || m.artista.toLowerCase().includes(termo);
-        return bateCategoria && bateTexto;
+        return bateFavorito && bateCategoria && bateTexto;
     });
     renderizarLista();
 }
+
+function atualizarBotoesNavegacao() {
+    if (modoFavoritos) {
+        navFavoritosBtn.classList.add('ativo');
+        navInicioBtn.classList.remove('ativo');
+    } else {
+        navInicioBtn.classList.add('ativo');
+        navFavoritosBtn.classList.remove('ativo');
+    }
+}
+
+// Botão Casinha (Início): volta ao topo suavemente e limpa filtros se estiver em Favoritos
+navInicioBtn.onclick = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (modoFavoritos) {
+        modoFavoritos = false;
+        categoriaSelecionada = "Todas";
+        seletorColetaneas.value = "Todas";
+        buscaEl.value = "";
+        atualizarBotoesNavegacao();
+        filtrarMusicas();
+    }
+};
+
+// Botão Favoritos (Direita)
+navFavoritosBtn.onclick = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    modoFavoritos = true;
+    atualizarBotoesNavegacao();
+    filtrarMusicas();
+};
 
 // Tocar música
 function tocarMusica(index) {
@@ -77,8 +182,8 @@ function tocarMusica(index) {
 }
 
 btnPlay.onclick = () => {
-    if (indiceAtual === -1 && biblioteca.length > 0) {
-        tocarMusica(0);
+    if (indiceAtual === -1 && musicasFiltradas.length > 0) {
+        tocarMusica(biblioteca.indexOf(musicasFiltradas[0]));
         return;
     }
     if (audio.paused) {
@@ -91,15 +196,17 @@ btnPlay.onclick = () => {
 };
 
 btnProximo.onclick = () => {
-    if (biblioteca.length === 0) return;
-    let proximo = (indiceAtual + 1) % biblioteca.length;
-    tocarMusica(proximo);
+    if (musicasFiltradas.length === 0) return;
+    const posAtualNaFiltrada = musicasFiltradas.indexOf(biblioteca[indiceAtual]);
+    const proximaPos = (posAtualNaFiltrada + 1) % musicasFiltradas.length;
+    tocarMusica(biblioteca.indexOf(musicasFiltradas[proximaPos]));
 };
 
 btnAnterior.onclick = () => {
-    if (biblioteca.length === 0) return;
-    let anterior = (indiceAtual - 1 + biblioteca.length) % biblioteca.length;
-    tocarMusica(anterior);
+    if (musicasFiltradas.length === 0) return;
+    const posAtualNaFiltrada = musicasFiltradas.indexOf(biblioteca[indiceAtual]);
+    const anteriorPos = (posAtualNaFiltrada - 1 + musicasFiltradas.length) % musicasFiltradas.length;
+    tocarMusica(biblioteca.indexOf(musicasFiltradas[anteriorPos]));
 };
 
 // Avançar automaticamente ao terminar
@@ -129,5 +236,6 @@ function formatarTempo(segundos) {
 buscaEl.oninput = filtrarMusicas;
 
 // Inicializar
-criarFiltros();
+criarMenuColetaneas();
+atualizarContadorFavoritos();
 renderizarLista();
