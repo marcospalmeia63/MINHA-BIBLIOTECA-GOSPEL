@@ -173,7 +173,7 @@ navFavoritosBtn.onclick = () => {
 function tocarMusica(index) {
     indiceAtual = index;
     const musica = biblioteca[indiceAtual];
-    audio.src = musica.arquivo;
+    audio.src = encodeURI(musica.arquivo);
     tituloAtualEl.textContent = musica.titulo;
     artistaAtualEl.textContent = musica.artista;
     audio.play();
