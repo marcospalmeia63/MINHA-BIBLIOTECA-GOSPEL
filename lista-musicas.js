@@ -384,94 +384,70 @@
         arquivo: "musicas/DANIEL E SAMUEL/28 - Daniel e Samuel De Gênesis a Apocalipse(mp3_160K).mp3"
     },
     {
-        titulo: "ALMA CANSADA",
-        artista: "01",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/01 - ALMA CANSADA.mp3"
-    },
-    {
-        titulo: "JESUS NAZARENO",
-        artista: "02",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/02 - JESUS NAZARENO.mp3"
-    },
-    {
-        titulo: "JESUS TU TE LEMBRAS DE MIM",
-        artista: "03",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/03 - JESUS TU TE LEMBRAS DE MIM.mp3"
-    },
-    {
-        titulo: "EU ERA TRISTE",
-        artista: "04",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/04 - EU ERA TRISTE.mp3"
-    },
-    {
-        titulo: "LINDA CIDADE",
-        artista: "05",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/05 - LINDA CIDADE.mp3"
-    },
-    {
-        titulo: "VIDA DE CRENTE",
-        artista: "06",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/06 - VIDA DE CRENTE.mp3"
-    },
-    {
-        titulo: "GRANDIOSO PARA MIM",
-        artista: "07",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/07 - GRANDIOSO PARA MIM.mp3"
-    },
-    {
-        titulo: "LEVANTA CEDO",
-        artista: "08",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/08 - LEVANTA CEDO.mp3"
-    },
-    {
-        titulo: "AI DAQUELE QUE SE DESVIOU",
-        artista: "09",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/09 - AI DAQUELE QUE SE DESVIOU.mp3"
-    },
-    {
-        titulo: "ATÉ JESUS CHOROU",
-        artista: "10",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/10 - ATÉ JESUS CHOROU.mp3"
-    },
-    {
-        titulo: "Mara Lima - Divino Companheiro_36698915",
-        artista: "25",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/25 - Mara Lima - Divino Companheiro_36698915.mp3"
-    },
-    {
-        titulo: "Bem Querer 2",
-        artista: "Cantor 1",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/Cantor 1 - Bem Querer 2.mp3"
-    },
-    {
-        titulo: "DESAPARECEU UM POVO",
-        artista: "Gospel",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/DESAPARECEU UM POVO.mp3"
-    },
-    {
-        titulo: "jonasejosimar-corinhos-pentecostais-2eda4136",
-        artista: "Gospel",
-        categoria: "Gospel Antigas",
-        arquivo: "musicas/Gospel Antigas/jonasejosimar-corinhos-pentecostais-2eda4136.mp3"
-    },
-    {
         titulo: "Acústico Ao Vivo",
         artista: "O Motivo Do Louvor",
         categoria: "Gospel Sertaneja",
         arquivo: "musicas/Gospel Sertaneja/O Motivo Do Louvor - Acústico Ao Vivo.mp3"
+    },
+    {
+        titulo: "AI DAQUELE QUE SE DESVIOU",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/AI DAQUELE QUE SE DESVIOU.mp3"
+    },
+    {
+        titulo: "ALMA CANSADA",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/ALMA CANSADA.mp3"
+    },
+    {
+        titulo: "ATÉ JESUS CHOROU",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/ATÉ JESUS CHOROU.mp3"
+    },
+    {
+        titulo: "EU ERA TRISTE",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/EU ERA TRISTE.mp3"
+    },
+    {
+        titulo: "GRANDIOSO PARA MIM",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/GRANDIOSO PARA MIM.mp3"
+    },
+    {
+        titulo: "JESUS NAZARENO",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/JESUS NAZARENO.mp3"
+    },
+    {
+        titulo: "JESUS TU TE LEMBRAS DE MIM",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/JESUS TU TE LEMBRAS DE MIM.mp3"
+    },
+    {
+        titulo: "LEVANTA CEDO",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/LEVANTA CEDO.mp3"
+    },
+    {
+        titulo: "LINDA CIDADE",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/LINDA CIDADE.mp3"
+    },
+    {
+        titulo: "VIDA DE CRENTE",
+        artista: "Gospel",
+        categoria: "JAIR PIRES",
+        arquivo: "musicas/JAIR PIRES/VIDA DE CRENTE.mp3"
     },
     {
         titulo: "Dia De Pentecostes.(D.G.P)",
