@@ -58,8 +58,14 @@
         </nav>
     </div>
 
-    <audio id="audio-player"></audio>
+       <audio id="audio-player"></audio>
     <script src="lista-musicas.js"></script>
     <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
 </body>
 </html>
+
