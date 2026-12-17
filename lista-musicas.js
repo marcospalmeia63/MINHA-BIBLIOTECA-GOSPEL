@@ -1,5 +1,35 @@
 ﻿const biblioteca = [
     {
+        titulo: "Algemas Caíram",
+        artista: "Mattos Nascimento",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Mattos Nascimento - Algemas Caíram.mp3"
+    },
+    {
+        titulo: "Anjos Poderosos",
+        artista: "Mattos Nascimento",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Mattos Nascimento - Anjos Poderosos.mp3"
+    },
+    {
+        titulo: "Dia De Pentecostes",
+        artista: "Mattos Nascimento",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Mattos Nascimento - Dia De Pentecostes.mp3"
+    },
+    {
+        titulo: "Há Poder no Sangue de Jesus",
+        artista: "Mattos Nascimento",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Mattos Nascimento - Há Poder no Sangue de Jesus.mp3"
+    },
+    {
+        titulo: "O Sonho De José",
+        artista: "Mattos Nascimento",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Mattos Nascimento - O Sonho De José.mp3"
+    },
+    {
         titulo: "Enquanto Há Vida Há Esperança",
         artista: "Ozéias de Paula",
         categoria: "GOSPEL",
