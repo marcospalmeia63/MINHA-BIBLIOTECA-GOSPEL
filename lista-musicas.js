@@ -42,10 +42,40 @@
         arquivo: "musicas/GOSPEL/Ozéias de Paula - Foi Por Amor.mp3"
     },
     {
+        titulo: "Hei Amigo",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Hei Amigo.mp3"
+    },
+    {
+        titulo: "Ho Foi Por Mim",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Ho Foi Por Mim.mp3"
+    },
+    {
+        titulo: "Hoje canto",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Hoje canto.mp3"
+    },
+    {
+        titulo: "Hoje Sou Feliz",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Hoje Sou Feliz.mp3"
+    },
+    {
         titulo: "Há Sempre Uma Esperança",
         artista: "Ozéias de Paula",
         categoria: "GOSPEL",
         arquivo: "musicas/GOSPEL/Ozéias de Paula - Há Sempre Uma Esperança.mp3"
+    },
+    {
+        titulo: "Híno à Bíblia",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Híno à Bíblia.mp3"
     },
     {
         titulo: "É Assim Que Te Amo",
