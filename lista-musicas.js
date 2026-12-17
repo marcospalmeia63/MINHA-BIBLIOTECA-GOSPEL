@@ -1,0 +1,62 @@
+﻿const biblioteca = [
+    {
+        titulo: "Enquanto Há Vida Há Esperança",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Enquanto Há Vida Há Esperança.mp3"
+    },
+    {
+        titulo: "Entrei No Templo",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Entrei No Templo.mp3"
+    },
+    {
+        titulo: "Eu Quero Orar",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Eu Quero Orar.mp3"
+    },
+    {
+        titulo: "Eu Quero",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Eu Quero.mp3"
+    },
+    {
+        titulo: "Eu Sinto No Ar",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Eu Sinto No Ar.mp3"
+    },
+    {
+        titulo: "Eu Te Amo",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Eu Te Amo.mp3"
+    },
+    {
+        titulo: "Foi Por Amor",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Foi Por Amor.mp3"
+    },
+    {
+        titulo: "Há Sempre Uma Esperança",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - Há Sempre Uma Esperança.mp3"
+    },
+    {
+        titulo: "É Assim Que Te Amo",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - É Assim Que Te Amo.mp3"
+    },
+    {
+        titulo: "É Impossivel",
+        artista: "Ozéias de Paula",
+        categoria: "GOSPEL",
+        arquivo: "musicas/GOSPEL/Ozéias de Paula - É Impossivel.mp3"
+    }
+];
