@@ -20,8 +20,9 @@ let indiceAtual = -1;
 let categoriaSelecionada = "Todas";
 let modoFavoritos = false;
 
-// Carregar favoritos salvos no dispositivo
+// Carregar favoritos e músicas offline salvos no dispositivo
 let favoritos = JSON.parse(localStorage.getItem('meus_favoritos_gospel')) || [];
+let offlineSalvas = JSON.parse(localStorage.getItem('musicas_offline_gospel')) || [];
 
 function salvarFavoritos() {
     localStorage.setItem('meus_favoritos_gospel', JSON.stringify(favoritos));
@@ -29,7 +30,6 @@ function salvarFavoritos() {
 }
 
 function atualizarContadorFavoritos() {
-    // Conta apenas favoritos que ainda existem na biblioteca
     const validos = favoritos.filter(arq => biblioteca.some(m => m.arquivo === arq));
     textoFavoritosEl.textContent = `❤️ Favoritos (${validos.length})`;
 }
@@ -43,6 +43,30 @@ function alternarFavorito(event, arquivo) {
         favoritos.push(arquivo);
     }
     salvarFavoritos();
+    filtrarMusicas();
+}
+
+// Salvar ou remover música da memória offline do celular
+async function alternarOffline(event, arquivo) {
+    event.stopPropagation();
+    const urlFinal = encodeURI(arquivo);
+    const cache = await caches.open('biblioteca-gospel-v1');
+
+    if (offlineSalvas.includes(arquivo)) {
+        await cache.delete(urlFinal);
+        offlineSalvas = offlineSalvas.filter(item => item !== arquivo);
+        alert("Música removida do modo offline.");
+    } else {
+        try {
+            alert("Baixando música para ouvir sem internet... Aguarde.");
+            await cache.add(urlFinal);
+            offlineSalvas.push(arquivo);
+            alert("Pronto! Música salva para ouvir sem internet.");
+        } catch (e) {
+            alert("Erro ao baixar para offline. Verifique sua conexão.");
+        }
+    }
+    localStorage.setItem('musicas_offline_gospel', JSON.stringify(offlineSalvas));
     filtrarMusicas();
 }
 
@@ -105,6 +129,7 @@ function renderizarLista() {
         }
         
         const ehFav = favoritos.includes(musica.arquivo);
+        const ehOff = offlineSalvas.includes(musica.arquivo);
         
         li.innerHTML = `
             <div class="musica-info">
@@ -112,13 +137,14 @@ function renderizarLista() {
                 <span>${musica.artista} • ${musica.categoria}</span>
             </div>
             <div class="acoes-item">
+                <button class="btn-off" title="Salvar Offline" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">${ehOff ? '✅' : '📥'}</button>
                 <button class="btn-fav" title="Favoritar">${ehFav ? '❤️' : '🤍'}</button>
                 <span>▶️</span>
             </div>
         `;
         
-        const btnFav = li.querySelector('.btn-fav');
-        btnFav.onclick = (e) => alternarFavorito(e, musica.arquivo);
+        li.querySelector('.btn-off').onclick = (e) => alternarOffline(e, musica.arquivo);
+        li.querySelector('.btn-fav').onclick = (e) => alternarFavorito(e, musica.arquivo);
         
         li.onclick = () => tocarMusica(biblioteca.indexOf(musica));
         listaEl.appendChild(li);
@@ -173,10 +199,15 @@ navFavoritosBtn.onclick = () => {
 function tocarMusica(index) {
     indiceAtual = index;
     const musica = biblioteca[indiceAtual];
-    audio.src = encodeURI(musica.arquivo);
+    const urlFinal = encodeURI(musica.arquivo);
+    audio.src = urlFinal;
     tituloAtualEl.textContent = musica.titulo;
     artistaAtualEl.textContent = musica.artista;
-    audio.play();
+    
+    audio.play().catch(erro => {
+        alert("Não foi possível carregar o áudio:\n" + urlFinal);
+    });
+    
     btnPlay.textContent = "⏸️";
     renderizarLista();
 }
